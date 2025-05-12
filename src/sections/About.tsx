@@ -25,7 +25,7 @@ export function About() {
           <div className="animate-slide-up">
             <h2 className="text-3xl font-bold mb-6 text-gray-900 dark:text-white">About Me</h2>
             <p className="mb-4 text-gray-700 dark:text-gray-300">
-              I graduated with a BS in ICT and later graduated as a Qualified ECE teacher—now I'm back doing coding and designing:
+              I graduated with a BS in ICT and later graduated as a Qualified ECE teacher—now I'm back to coding and designing:
               building interactive front-ends with React, Tailwind, and the latest tools.
             </p>
             <p className="mb-6 text-gray-700 dark:text-gray-300">
