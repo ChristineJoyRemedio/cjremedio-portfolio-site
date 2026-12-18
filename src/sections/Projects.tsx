@@ -106,9 +106,9 @@ const projects: Project[] = [
   {
     title: 'This Portfolio',
     description: 'Responsive React and Tailwind CSS site with dark mode, deployed via Vercel.',
-    image: '/CJ Portfolio 2025.jpg',
-    url: 'https://cjremedio-portfolio2025.vercel.app/',
-    github: 'https://github.com/ChristineJoyRemedio/CJRemedio-Portfolio-2025',
+    image: '/CJ Portfolio.jpg',
+    url: 'https://cjremedio-portfolio.vercel.app/',
+    github: 'https://github.com/ChristineJoyRemedio/cjremedio-portfolio-site',
     tags: ['React', 'TypeScript', 'Tailwind CSS', 'Vite'],
   },
 ];

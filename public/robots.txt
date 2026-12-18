@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://cjremedio-portfolio2025.vercel.app/sitemap.xml
+Sitemap: https://cjremedio-portfolio.vercel.app/sitemap.xml

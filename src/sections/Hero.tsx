@@ -9,7 +9,7 @@ export function Hero() {
     >
       <div className="animate-fade-in w-full max-w-5xl">
         <span className="inline-block px-4 py-1 bg-secondary-100 dark:bg-secondary-900/30 text-secondary-800 dark:text-secondary-300 rounded-full text-sm font-medium mb-4 sm:mb-6">
-          Co-founder · Product &amp; Business Operations Lead
+          Co-founder &amp; Product and Business Operations Lead
         </span>
 
         <h1 className="text-[clamp(2.25rem,7vw+0.5rem,4.5rem)] leading-[1.1] font-extrabold mb-4 sm:mb-6 text-gray-900 dark:text-white text-balance">

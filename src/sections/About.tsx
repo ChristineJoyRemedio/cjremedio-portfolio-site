@@ -13,26 +13,32 @@ import {
   Plane,
 } from 'lucide-react';
 
-const facts = [
+type FactItem = { text: string; tag?: string };
+type Fact = { icon: ReactNode; label: string; items: FactItem[] };
+
+const facts: Fact[] = [
   {
     icon: <Briefcase className="w-5 h-5" />,
     label: 'Now',
-    value: ['Co-founder, mymg.app', 'Casual contract ECE\u00a0Teacher'],
+    items: [{ text: 'Co-founder & Product and Business Operations Lead', tag: 'mymg.app' }, { text: 'Casual contract ECE\u00a0Teacher' }],
   },
   {
     icon: <GraduationCap className="w-5 h-5" />,
     label: 'Education',
-    value: ['BS ICT\u00a0·\u00a02018', 'Graduate Diploma in Teaching\u00a0(ECE)\u00a0·\u00a02024'],
+    items: [
+      { text: 'BS ICT', tag: '2018' },
+      { text: 'Graduate Diploma in Teaching\u00a0(ECE)', tag: '2024' },
+    ],
   },
   {
     icon: <Award className="w-5 h-5" />,
     label: 'Recognition',
-    value: 'Best Capstone Project nominee',
+    items: [{ text: 'Best Capstone Project nominee' }, { text: 'Featured in NZTC graduate profiles', tag: '2025' }],
   },
   {
     icon: <MapPin className="w-5 h-5" />,
     label: 'Based in',
-    value: ['Auckland, New Zealand', 'NZ permanent\u00a0resident'],
+    items: [{ text: 'Auckland, New\u00a0Zealand' }, { text: 'NZ permanent resident' }],
   },
 ];
 
@@ -52,12 +58,25 @@ const interests: Interest[] = [
   { name: 'Design inspiration', icon: <Lightbulb className="w-4 h-4" /> },
 ];
 
+function FactLine({ item }: { item: FactItem }) {
+  return (
+    <span className="block font-semibold leading-snug text-balance text-gray-900 dark:text-white text-sm sm:text-base">
+      {item.text}
+      {item.tag && (
+        <span className="ml-1.5 inline-block align-[0.1em] rounded-full bg-secondary-50 dark:bg-secondary-900/40 border border-secondary-200 dark:border-secondary-800 px-2 py-px text-[0.7rem] font-semibold leading-4 text-secondary-700 dark:text-secondary-300 whitespace-nowrap">
+          {item.tag}
+        </span>
+      )}
+    </span>
+  );
+}
+
 export function About() {
   return (
     <section id="about" className="py-16 md:py-24 bg-gray-50 dark:bg-gray-800 text-gray-800 dark:text-gray-200 px-4 sm:px-6">
       <div className="max-w-6xl mx-auto">
-        <div className="grid md:grid-cols-[2fr_3fr] gap-10 md:gap-14 items-center">
-          <div className="flex justify-center">
+        <div className="grid md:grid-cols-[2fr_3fr] gap-10 md:gap-14 items-center md:items-start">
+          <div className="flex justify-center md:sticky md:top-24 md:pt-2">
             <img
               src="/cj-remedio-profile.jpg"
               alt="Christine Joy Remedio"
@@ -76,7 +95,7 @@ export function About() {
               and the people who build it.
             </h2>
             <p className="mb-4 text-base md:text-lg text-gray-700 dark:text-gray-300">
-              I'm Christine Joy (CJ), an ICT graduate and co-founder of{' '}
+              I'm Christine Joy (CJ), an ICT graduate and the Co-founder &amp; Product and Business Operations Lead of{' '}
               <a
                 href="https://mymg.app"
                 target="_blank"
@@ -85,8 +104,7 @@ export function About() {
               >
                 mymg.app
               </a>
-              , a New Zealand booking platform for appointment-based businesses. As Product and Business Operations
-              Lead, I lead our developers, designers and support team: I set priorities, shape the UI/UX, test the
+              , a New Zealand booking platform for appointment-based businesses. I lead our developers, designers and support team: I set priorities, shape the UI/UX, test the
               product with the team and approve releases, and onboard and support the customers who rely on it.
             </p>
             <p className="mb-4 text-base md:text-lg text-gray-700 dark:text-gray-300">
@@ -113,11 +131,21 @@ export function About() {
                   </span>
                   <span className="min-w-0">
                     <span className="block text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400">{f.label}</span>
-                    {(Array.isArray(f.value) ? f.value : [f.value]).map((line) => (
-                      <span key={line} className="block font-semibold leading-snug text-gray-900 dark:text-white text-sm sm:text-base">
-                        {line}
-                      </span>
-                    ))}
+                    {f.items.length === 1 ? (
+                      <FactLine item={f.items[0]} />
+                    ) : (
+                      <ul className="mt-1 space-y-2">
+                        {f.items.map((item) => (
+                          <li key={item.text} className="flex items-start gap-2">
+                            <span
+                              aria-hidden="true"
+                              className="mt-[0.5em] h-1.5 w-1.5 shrink-0 rounded-full bg-gradient-to-br from-primary-500 to-secondary-500"
+                            />
+                            <FactLine item={item} />
+                          </li>
+                        ))}
+                      </ul>
+                    )}
                   </span>
                 </li>
               ))}

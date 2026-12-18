@@ -1,4 +1,4 @@
-import { Briefcase, GraduationCap, Heart } from 'lucide-react';
+import { ArrowUpRight, BadgeCheck, Briefcase, GraduationCap, Heart } from 'lucide-react';
 import type { ReactNode } from 'react';
 
 type Role = {
@@ -61,24 +61,29 @@ const itExperience: Role[] = [
 
 const otherExperience: Role[] = [
   {
-    role: 'Early Childhood Teacher',
+    role: 'Qualified ECE Teacher',
     company: 'Neemo Childcare Centre',
     meta: 'Hillcrest, Auckland',
     period: 'Apr 2023 – Present',
     summary:
-      'Permanent teacher Apr 2023 – Sep 2026 (qualified from Dec 2024); casual contract qualified teacher since Sep 2026.',
+      'Casual qualified teacher since Sep 2026; permanent part-time qualified teacher Dec 2024 – Sep 2026; worked in the centre while completing my teaching qualification from Apr 2023.',
     points: [
-      'Plan and deliver play-based learning guided by Te Whāriki, and support children’s care, wellbeing, safety and daily routines as part of the teaching team.',
-      'Use digital tools to document children’s learning, share updates with families and keep accurate records.',
+      'Plan, implement and evaluate learning programmes aligned with Te Whāriki, balancing intentional teaching with child-led exploration in a Reggio Emilia-influenced centre.',
+      'Observe, assess and document children’s learning, and bring whānau aspirations into curriculum planning.',
+      'Create safe, inclusive environments that support wellbeing, communication and belonging, and promote bicultural practice through te reo Māori and tikanga Māori.',
+      'Build reciprocal relationships with tamariki, whānau and colleagues; contribute to collaborative planning, internal evaluation, health and safety, and mentoring.',
     ],
   },
   {
-    role: 'Teacher Assistant and Administration Assistant',
+    role: 'Teacher Assistant & Administration Assistant',
     company: 'Real Kids Early Learning Centre',
     meta: 'Hobsonville, Auckland',
     period: 'Apr 2019 – Aug 2021',
+    summary: 'A dual role: supporting teaching in a Reggio Emilia-inspired centre, and running administration and technology support.',
     points: [
-      'Supported internal data auditing, digital records, data entry, file backup and administrative processes; provided IT support and onboarding help, and ran a workshop training teachers to use technology devices.',
+      'Supported Reggio Emilia-inspired learning, child-led inquiry and creative exploration, along with daily care and positive relationships with children and families.',
+      'Handled administration and digital records: internal data auditing, data entry and file backup.',
+      'Provided IT support and onboarding help for staff, and ran a workshop training teachers to use technology devices.',
     ],
   },
   {
@@ -86,15 +91,30 @@ const otherExperience: Role[] = [
     company: 'BIBO Global Opportunity',
     meta: 'Cebu, Philippines',
     period: 'Feb 2018 – Jan 2019',
-    points: ['Delivered lessons through online platforms and adapted communication to individual learner needs.'],
+    points: [
+      'Delivered online English lessons to learners of different ages, supporting their communication, confidence and participation.',
+    ],
   },
 ];
 
-const education = [
+type Credential = {
+  qualification: string;
+  school: string;
+  period: string;
+  note?: string;
+  link?: { href: string; label: string };
+};
+
+const education: Credential[] = [
   {
     qualification: 'Graduate Diploma in Teaching (Early Childhood Education)',
     school: 'New Zealand Tertiary College',
     period: 'Completed Dec 2024',
+    note: 'Featured in NZTC’s graduate profiles (Mar 2025).',
+    link: {
+      href: 'https://www.nztertiarycollege.ac.nz/news-events/allnews/new-country-and-new-career-graduate-diploma-teaching-ece-graduate',
+      label: 'Read the NZTC article',
+    },
   },
   {
     qualification: 'Bachelor of Science in Information and Communications Technology',
@@ -103,6 +123,50 @@ const education = [
     note: 'Relevant coursework: Quality Assurance, Database Systems, Web Application Development, Human Computer Interaction, Networking and UX Design.',
   },
 ];
+
+const certifications: Credential[] = [
+  {
+    qualification: 'Teaching Council of Aotearoa New Zealand registration',
+    school: 'Tōmua: Provisional Practising Certificate · Registration no. 446508',
+    period: 'Valid until Dec 2027',
+    note: 'Working towards full certification.',
+  },
+  {
+    qualification: 'Workplace First Aid',
+    school: 'Practical Training Solutions · NZQA units 6400, 6401, 6402',
+    period: 'Valid until Apr 2028',
+    note: 'Revalidated Apr 2026.',
+  },
+];
+
+function CredentialList({ items }: { items: Credential[] }) {
+  return (
+    <div className="grid gap-4 md:gap-6">
+      {items.map((e) => (
+        <div key={e.qualification} className="bg-white dark:bg-gray-900 rounded-xl shadow-sm p-5 sm:p-6">
+          <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-x-4">
+            <h4 className="text-lg md:text-xl font-semibold text-gray-900 dark:text-white">{e.qualification}</h4>
+            <span className="shrink-0 text-sm text-gray-500 dark:text-gray-400">{e.period}</span>
+          </div>
+          <p className="text-gray-600 dark:text-gray-300 font-medium">{e.school}</p>
+          {e.note && <p className="mt-2 text-gray-700 dark:text-gray-300">{e.note}</p>}
+          {e.link && (
+            <a
+              href={e.link.href}
+              target="_blank"
+              rel="noreferrer"
+              className="mt-1 inline-block py-2.5 font-semibold text-secondary-700 dark:text-secondary-400 hover:text-secondary-600 underline underline-offset-4"
+            >
+              {e.link.label}
+              <ArrowUpRight className="ml-1 inline-block w-4 h-4 align-[-0.15em]" aria-hidden="true" />
+              <span className="sr-only">(opens in a new tab)</span>
+            </a>
+          )}
+        </div>
+      ))}
+    </div>
+  );
+}
 
 function GroupHeading({ icon, children }: { icon: ReactNode; children: ReactNode }) {
   return (
@@ -170,18 +234,12 @@ export function Experience() {
 
         <div id="education" className="mt-14">
           <GroupHeading icon={<GraduationCap className="w-5 h-5" />}>Education</GroupHeading>
-          <div className="grid gap-4 md:gap-6">
-            {education.map((e) => (
-              <div key={e.qualification} className="bg-white dark:bg-gray-900 rounded-xl shadow-sm p-5 sm:p-6">
-                <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-x-4">
-                  <h4 className="text-lg md:text-xl font-semibold text-gray-900 dark:text-white">{e.qualification}</h4>
-                  <span className="shrink-0 text-sm text-gray-500 dark:text-gray-400">{e.period}</span>
-                </div>
-                <p className="text-gray-600 dark:text-gray-300 font-medium">{e.school}</p>
-                {e.note && <p className="mt-2 text-gray-700 dark:text-gray-300">{e.note}</p>}
-              </div>
-            ))}
-          </div>
+          <CredentialList items={education} />
+        </div>
+
+        <div id="certifications" className="mt-14">
+          <GroupHeading icon={<BadgeCheck className="w-5 h-5" />}>Registration &amp; Certifications</GroupHeading>
+          <CredentialList items={certifications} />
         </div>
       </div>
     </section>

@@ -25,8 +25,16 @@ Team Lead / Project Coordinator, Software Tester / QA, Product Owner / Analyst, 
 - Bachelor of Science in Information and Communications Technology, University of San Carlos, 2018
 - Graduate Diploma in Teaching (Early Childhood Education), New Zealand Tertiary College, 2024
 
+## Registration & certifications
+- Teaching Council of Aotearoa New Zealand registration 446508: Tōmua (Provisional Practising Certificate), valid until Dec 2027; working towards full certification
+- Workplace First Aid (Practical Training Solutions; NZQA units 6400, 6401, 6402), valid until Apr 2028
+
+## Recognition
+- Nominated for Best Capstone Project (BS ICT)
+- Featured in NZTC's graduate profiles, "New country and new career for Graduate Diploma in Teaching (ECE) graduate" (Mar 2025): https://www.nztertiarycollege.ac.nz/news-events/allnews/new-country-and-new-career-graduate-diploma-teaching-ece-graduate
+
 ## Links
-- Portfolio: https://cjremedio-portfolio2025.vercel.app/
+- Portfolio: https://cjremedio-portfolio.vercel.app/
 - mymg.app: https://mymg.app
 - MyPGC (live beta): https://mypgc.app
 - LinkedIn: https://linkedin.com/in/christinejoyremedio
