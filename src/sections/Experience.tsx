@@ -127,7 +127,7 @@ const education: Credential[] = [
 const certifications: Credential[] = [
   {
     qualification: 'Teaching Council of Aotearoa New Zealand registration',
-    school: 'Tōmua: Provisional Practising Certificate · Registration no. 446508',
+    school: 'Tōmua: Provisional Practising Certificate',
     period: 'Valid until Dec 2027',
     note: 'Working towards full certification.',
   },
