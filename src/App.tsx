@@ -1,6 +1,8 @@
-import React, { useEffect } from 'react';
 import { Navbar } from './components/Navbar';
+import { useEffect } from 'react';
 import { Hero } from './sections/Hero';
+import { CurrentRole } from './sections/CurrentRole';
+import { HowIBuild } from './sections/HowIBuild';
 import { About } from './sections/About';
 import { Services } from './sections/Services';
 import { Skills } from './sections/Skills';
@@ -12,21 +14,39 @@ import { Contact } from './sections/Contact';
 import { Footer } from './components/Footer';
 
 export default function App() {
-  // Check for dark mode preference on initial load
+  // Gently fade sections in as they scroll into view.
   useEffect(() => {
-    const isDarkMode = localStorage.getItem('darkMode') === 'true';
-    if (isDarkMode) {
-      document.documentElement.classList.add('dark');
-    }
+    const targets = document.querySelectorAll<HTMLElement>('main > section:not(#hero) > div');
+    if (!('IntersectionObserver' in window)) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { rootMargin: '0px 0px -10% 0px', threshold: 0.05 }
+    );
+    targets.forEach((el) => {
+      // Content already on screen at load stays visible; only content below the fold animates.
+      if (el.getBoundingClientRect().top < window.innerHeight) return;
+      el.classList.add('reveal');
+      observer.observe(el);
+    });
+    return () => observer.disconnect();
   }, []);
 
   return (
     <>
       <Navbar />
-      <main className="pt-15">
+      <main>
         <Hero />
+        <CurrentRole />
         <About />
         <Services />
+        <HowIBuild />
         <Skills />
         <Projects />
         <Experience />

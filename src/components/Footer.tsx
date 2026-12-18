@@ -1,4 +1,3 @@
-import React from 'react';
 import { Github, Linkedin, Mail, ArrowUp } from 'lucide-react';
 
 export function Footer() {
@@ -10,23 +9,23 @@ export function Footer() {
   };
 
   return (
-    <footer className="bg-gray-100 dark:bg-gray-900 text-gray-600 dark:text-gray-400 py-12">
-      <div className="max-w-7xl mx-auto px-4">
+    <footer className="bg-gray-100 dark:bg-gray-900 text-gray-600 dark:text-gray-400 pt-12 pb-[max(3rem,env(safe-area-inset-bottom))]">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <div className="flex flex-col md:flex-row justify-between items-center mb-8">
-          <div className="mb-6 md:mb-0">
+          <div className="mb-6 md:mb-0 text-center md:text-left">
             <a href="#hero" className="text-2xl font-bold text-secondary-600 dark:text-secondary-400">
               CJ
             </a>
-            <p className="mt-2 max-w-md">
-              Front-End Developer & Designer crafting beautiful, user-friendly web experiences.
+            <p className="mt-2 max-w-md mx-auto md:mx-0">
+              ICT graduate and SaaS co-founder focused on product design, software testing and intuitive, accessible web experiences.
             </p>
           </div>
 
           <div className="flex flex-col items-center md:items-end">
-            <div className="flex space-x-4 mb-4">
+            <div className="flex gap-2 mb-4">
               <a
                 href="mailto:remediochristinejoy@gmail.com"
-                className="p-2 text-gray-700 hover:text-secondary-600 dark:text-gray-400 dark:hover:text-secondary-400 transition-colors"
+                className="p-3 text-gray-700 hover:text-secondary-600 dark:text-gray-400 dark:hover:text-secondary-400 transition-colors"
                 aria-label="Email"
               >
                 <Mail size={20} />
@@ -35,7 +34,7 @@ export function Footer() {
                 href="https://github.com/ChristineJoyRemedio"
                 target="_blank"
                 rel="noreferrer"
-                className="p-2 text-gray-700 hover:text-secondary-600 dark:text-gray-400 dark:hover:text-secondary-400 transition-colors"
+                className="p-3 text-gray-700 hover:text-secondary-600 dark:text-gray-400 dark:hover:text-secondary-400 transition-colors"
                 aria-label="GitHub"
               >
                 <Github size={20} />
@@ -44,7 +43,7 @@ export function Footer() {
                 href="https://linkedin.com/in/christinejoyremedio"
                 target="_blank"
                 rel="noreferrer"
-                className="p-2 text-gray-700 hover:text-secondary-600 dark:text-gray-400 dark:hover:text-secondary-400 transition-colors"
+                className="p-3 text-gray-700 hover:text-secondary-600 dark:text-gray-400 dark:hover:text-secondary-400 transition-colors"
                 aria-label="LinkedIn"
               >
                 <Linkedin size={20} />
@@ -60,22 +59,8 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="border-t border-gray-200 dark:border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center">
+        <div className="border-t border-gray-200 dark:border-gray-800 pt-8 text-center md:text-left">
           <p>© {new Date().getFullYear()} Christine Joy Remedio. All rights reserved.</p>
-          <div className="mt-4 md:mt-0">
-            <ul className="flex space-x-6">
-              <li>
-                <a href="#" className="hover:text-secondary-600 dark:hover:text-secondary-400 transition-colors">
-                  Privacy Policy
-                </a>
-              </li>
-              <li>
-                <a href="#" className="hover:text-secondary-600 dark:hover:text-secondary-400 transition-colors">
-                  Terms of Service
-                </a>
-              </li>
-            </ul>
-          </div>
         </div>
       </div>
     </footer>

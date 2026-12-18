@@ -1,0 +1,34 @@
+# Christine Joy (CJ) Remedio
+
+> ICT graduate and SaaS co-founder in Auckland, New Zealand (NZ permanent resident). Co-founder & Product and Business Operations Lead at mymg.app, a New Zealand booking platform for appointment-based businesses. Bridges the people who use software and the people who build it: product planning, UI/UX, layered testing, customer onboarding and team leadership. Builds front-end and some backend features by directing AI coding agents.
+
+Open to part-time, casual, contract, fixed-term, remote, hybrid and permanent IT opportunities. Contact: remediochristinejoy@gmail.com
+
+## Current role
+- Co-founder & Product and Business Operations Lead, Talamora Limited (https://mymg.app), Apr 2026 – present
+- Leads developers, designers and support/operations: priorities and roadmap, briefs and sign-off, team check-ins, training and mentoring
+- Testing: AI-driven automated testing, hands-on manual testing and testing with the team, all documented
+- Approves releases; a co-founder does the final ship
+- Also a casual contract qualified ECE teacher (Neemo Childcare Centre)
+
+## Roles this experience fits
+Team Lead / Project Coordinator, Software Tester / QA, Product Owner / Analyst, UI/UX Designer, Implementation & Onboarding, Technical Support, Business Analyst
+
+## Skills
+- Software testing: AI-driven automated testing, manual functional, UI and usability testing, test case design, test documentation, bug reporting
+- Web development: Angular, PrimeNG, Tailwind CSS, React, JavaScript, HTML/CSS, React Router, API integration
+- Previously worked with: TypeScript, Next.js, Redux, Node.js, Express, MongoDB
+- Platforms and tools: Supabase, Stripe Connect, Firebase, Vercel, Git/GitHub, Figma, Canva, WordPress, Squarespace
+- AI tools: Claude, Claude Code, OpenAI Codex, ChatGPT
+
+## Education
+- Bachelor of Science in Information and Communications Technology, University of San Carlos, 2018
+- Graduate Diploma in Teaching (Early Childhood Education), New Zealand Tertiary College, 2024
+
+## Links
+- Portfolio: https://cjremedio-portfolio2025.vercel.app/
+- mymg.app: https://mymg.app
+- MyPGC (live beta): https://mypgc.app
+- LinkedIn: https://linkedin.com/in/christinejoyremedio
+- GitHub: https://github.com/ChristineJoyRemedio
+- Digital art: https://www.instagram.com/the_art_of_cj_remedio/

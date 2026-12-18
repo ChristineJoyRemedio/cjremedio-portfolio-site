@@ -1,48 +1,188 @@
-import React from 'react';
+import { Briefcase, GraduationCap, Heart } from 'lucide-react';
+import type { ReactNode } from 'react';
 
-const experiences = [
+type Role = {
+  role: string;
+  company: string;
+  companyUrl?: string;
+  meta?: string;
+  period: string;
+  summary?: string;
+  points: string[];
+};
+
+const itExperience: Role[] = [
   {
-    role: 'UX/UI Designer & Tester',
-    company: 'Trovellar App - https://trovellar.com/',
-    period: 'Sep 2024 – Present',
+    role: 'Co-founder & Product and Business Operations Lead',
+    company: 'Talamora Limited (mymg.app)',
+    companyUrl: 'https://mymg.app',
+    meta: 'Auckland · Start-up venture',
+    period: 'Apr 2026 – Present',
+    summary:
+      'Co-founded a New Zealand SaaS platform for appointment-based businesses, combining product leadership, operational decision-making and hands-on technology work.',
+    points: [
+      'Lead a team of developers, designers and support/operations staff: set priorities and the roadmap, write briefs, run team check-ins, test and approve work for release, and train and mentor team members.',
+      'Lead front-end development and build some backend features by directing AI; work side by side with developers, business owners and clients, and share overall product decisions with my co-founder, who does the final ship once I approve a release.',
+      'Lead product planning and feature prioritisation, coordinating requirements, user flows and implementation with developers and business stakeholders.',
+      'Lead UI/UX design direction and contribute to platform design and feature development, using AI-assisted tools for prototyping, implementation and troubleshooting.',
+      'Test in layers: AI-driven automated testing, hands-on manual testing and testing with the team; document test results and defects, and collaborate with developers on improvements.',
+      'Contribute to business strategy, pricing and growth initiatives; gather merchant feedback and identify opportunities to improve product adoption.',
+      'Support customer acquisition, onboarding, software configuration, data migration and technical enquiries.',
+      'Lead digital marketing, product demonstrations and user-facing communications to help customers discover and use the platform.',
+    ],
   },
   {
-    role: 'Qualified ECE Teacher',
-    company: 'Neemo Childcare Centre',
-    period: 'May 2020 – Present',
+    role: 'Product Contributor · UI/UX and Manual Testing',
+    company: 'Trovellar travel journal web app',
+    meta: 'Unpaid project, as needed',
+    period: '2024 – Present',
+    points: [
+      'Contributed to UI layout, manual feature testing, navigation and form validation; provided usability feedback during iterative product refinement.',
+    ],
   },
   {
-    role: 'Unqualified ECE Teacher',
-    company: 'Real Kids Early Learning Centre',
-    period: 'Apr 2019 – August 2021',
-  },
-  {
-    role: 'Freelance Front-End Dev',
+    role: 'Freelance Web Designer',
     company: 'Floral Muzik NZ',
+    meta: 'Auckland',
     period: 'Mar 2021 – Jun 2021',
+    points: [
+      'Redesigned website layouts using WordPress and Squarespace, improved responsiveness and content organisation, and handled client feedback.',
+    ],
   },
-  // …add more as desired
+  {
+    role: 'Freelance Web Developer and Graphic Designer',
+    company: 'Lavon Enterprises and Ventures',
+    period: 'May 2014 – Dec 2016',
+    points: [
+      'Created HTML/CSS web content and digital graphics, communicated requirements with the client and resolved design and development issues.',
+    ],
+  },
 ];
+
+const otherExperience: Role[] = [
+  {
+    role: 'Early Childhood Teacher',
+    company: 'Neemo Childcare Centre',
+    meta: 'Hillcrest, Auckland',
+    period: 'Apr 2023 – Present',
+    summary:
+      'Permanent teacher Apr 2023 – Sep 2026 (qualified from Dec 2024); casual contract qualified teacher since Sep 2026.',
+    points: [
+      'Plan and deliver play-based learning guided by Te Whāriki, and support children’s care, wellbeing, safety and daily routines as part of the teaching team.',
+      'Use digital tools to document children’s learning, share updates with families and keep accurate records.',
+    ],
+  },
+  {
+    role: 'Teacher Assistant and Administration Assistant',
+    company: 'Real Kids Early Learning Centre',
+    meta: 'Hobsonville, Auckland',
+    period: 'Apr 2019 – Aug 2021',
+    points: [
+      'Supported internal data auditing, digital records, data entry, file backup and administrative processes; provided IT support and onboarding help, and ran a workshop training teachers to use technology devices.',
+    ],
+  },
+  {
+    role: 'Online English Teacher',
+    company: 'BIBO Global Opportunity',
+    meta: 'Cebu, Philippines',
+    period: 'Feb 2018 – Jan 2019',
+    points: ['Delivered lessons through online platforms and adapted communication to individual learner needs.'],
+  },
+];
+
+const education = [
+  {
+    qualification: 'Graduate Diploma in Teaching (Early Childhood Education)',
+    school: 'New Zealand Tertiary College',
+    period: 'Completed Dec 2024',
+  },
+  {
+    qualification: 'Bachelor of Science in Information and Communications Technology',
+    school: 'University of San Carlos, Cebu, Philippines',
+    period: 'Completed Mar 2018',
+    note: 'Relevant coursework: Quality Assurance, Database Systems, Web Application Development, Human Computer Interaction, Networking and UX Design.',
+  },
+];
+
+function GroupHeading({ icon, children }: { icon: ReactNode; children: ReactNode }) {
+  return (
+    <h3 className="flex items-center gap-3 text-xl md:text-2xl font-bold text-gray-900 dark:text-white mb-6">
+      <span className="p-2 rounded-lg bg-secondary-100 dark:bg-secondary-900/30 text-secondary-700 dark:text-secondary-300">{icon}</span>
+      {children}
+    </h3>
+  );
+}
+
+function Timeline({ roles }: { roles: Role[] }) {
+  return (
+    <ol className="relative border-l-2 border-secondary-200 dark:border-secondary-800 ml-2 space-y-8 md:space-y-10">
+      {roles.map((r) => (
+        <li key={`${r.role}-${r.company}`} className="pl-6 sm:pl-8 relative">
+          <span className="absolute -left-[9px] top-2 w-4 h-4 rounded-full bg-secondary-500 ring-4 ring-gray-50 dark:ring-gray-800" />
+          <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-x-4">
+            <h4 className="text-lg md:text-xl font-semibold text-gray-900 dark:text-white">{r.role}</h4>
+            <time className="shrink-0 text-sm text-gray-500 dark:text-gray-400">{r.period}</time>
+          </div>
+          <p className="text-gray-600 dark:text-gray-300">
+            {r.companyUrl ? (
+              <a
+                href={r.companyUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="font-medium text-secondary-700 dark:text-secondary-400 underline-offset-4 hover:underline"
+              >
+                {r.company}
+              </a>
+            ) : (
+              <span className="font-medium">{r.company}</span>
+            )}
+            {r.meta && <span className="text-gray-500 dark:text-gray-400"> · {r.meta}</span>}
+          </p>
+          {r.summary && <p className="mt-2 text-gray-700 dark:text-gray-300">{r.summary}</p>}
+          {r.points.length > 0 && (
+            <ul className="mt-3 space-y-1.5 list-disc pl-5 marker:text-secondary-500 text-gray-700 dark:text-gray-300">
+              {r.points.map((pt) => (
+                <li key={pt}>{pt}</li>
+              ))}
+            </ul>
+          )}
+        </li>
+      ))}
+    </ol>
+  );
+}
 
 export function Experience() {
   return (
-    <section id="experience" className="py-20 mt-10 bg-gray-50 px-4">
+    <section id="experience" className="py-16 md:py-20 bg-gray-50 dark:bg-gray-800 px-4 sm:px-6">
       <div className="max-w-4xl mx-auto">
-        <h2 className="text-3xl font-bold text-center mb-12">Experience</h2>
-        <ul className="space-y-8">
-          {experiences.map((exp) => (
-            <li key={exp.role} className="flex items-start">
-              <div className="flex-shrink-0">
-                <span className="w-4 h-4 bg-blue-600 rounded-full mt-2 block" />
+        <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-center text-gray-900 dark:text-white mb-12">
+          Experience
+        </h2>
+
+        <GroupHeading icon={<Briefcase className="w-5 h-5" />}>IT Experience</GroupHeading>
+        <Timeline roles={itExperience} />
+
+        <div className="mt-14">
+          <GroupHeading icon={<Heart className="w-5 h-5" />}>Other Work Experience</GroupHeading>
+          <Timeline roles={otherExperience} />
+        </div>
+
+        <div id="education" className="mt-14">
+          <GroupHeading icon={<GraduationCap className="w-5 h-5" />}>Education</GroupHeading>
+          <div className="grid gap-4 md:gap-6">
+            {education.map((e) => (
+              <div key={e.qualification} className="bg-white dark:bg-gray-900 rounded-xl shadow-sm p-5 sm:p-6">
+                <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-x-4">
+                  <h4 className="text-lg md:text-xl font-semibold text-gray-900 dark:text-white">{e.qualification}</h4>
+                  <span className="shrink-0 text-sm text-gray-500 dark:text-gray-400">{e.period}</span>
+                </div>
+                <p className="text-gray-600 dark:text-gray-300 font-medium">{e.school}</p>
+                {e.note && <p className="mt-2 text-gray-700 dark:text-gray-300">{e.note}</p>}
               </div>
-              <div className="ml-4">
-                <h3 className="text-xl font-semibold">{exp.role}</h3>
-                <p className="text-gray-600">{exp.company}</p>
-                <time className="text-sm text-gray-500">{exp.period}</time>
-              </div>
-            </li>
-          ))}
-        </ul>
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   );

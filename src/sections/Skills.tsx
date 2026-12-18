@@ -1,135 +1,127 @@
-import {
-  Code,
-  Database,
-  Terminal,
-  Server,
-  ArrowDown
-} from 'lucide-react';
+import { Bug, Code, Sparkles, Terminal, Users } from 'lucide-react';
+import { ScrollDownButton } from '../components/ScrollDownButton';
 
-const skills = [
+const skillGroups = [
   {
-    category: 'Frontend',
+    category: 'Software Testing',
+    icon: <Bug className="w-6 h-6" />,
+    items: [
+      'AI-driven automated testing',
+      'Manual functional testing',
+      'UI & usability testing',
+      'Test case design',
+      'Issue reproduction',
+      'Test documentation',
+      'Bug documentation',
+      'User flow & edge case review',
+      'Regression testing awareness',
+    ],
+  },
+  {
+    category: 'Web Development',
     icon: <Code className="w-6 h-6" />,
+    items: ['Angular', 'PrimeNG', 'Tailwind CSS', 'React', 'JavaScript', 'HTML/CSS', 'React Router', 'API integration'],
+  },
+  {
+    category: 'AI-Directed Development',
+    icon: <Sparkles className="w-6 h-6" />,
     items: [
-      { name: 'React', level: 80 },
-      { name: 'TypeScript', level: 55 },
-      { name: 'Next.js', level: 75 },
-      { name: 'Tailwind CSS', level: 95 },
-      { name: 'HTML/CSS', level: 95 },
+      'Directing AI agents to build features end to end',
+      'Writing clear briefs, requirements & acceptance criteria',
+      'Reviewing & testing AI-generated code',
+      'Claude / Claude Code: building, prototyping, testing & troubleshooting',
+      'OpenAI Codex: implementation & code review',
+      'ChatGPT: brainstorming & idea evaluation',
     ],
   },
   {
-    category: 'Backend',
-    icon: <Server className="w-6 h-6" />,
-    items: [
-      { name: 'Node.js', level: 55 },
-      { name: 'Firebase', level: 55 },
-      { name: 'REST APIs', level: 50 },
-    ],
-  },
-  {
-    category: 'Database',
-    icon: <Database className="w-6 h-6" />,
-    items: [
-      { name: 'Firebase Firestore', level: 45 },
-    ],
-  },
-  {
-    category: 'Tools & Others',
+    category: 'Systems & Tools',
     icon: <Terminal className="w-6 h-6" />,
+    items: ['Supabase', 'Stripe Connect', 'Git/GitHub', 'VS Code', 'Vercel', 'Firebase', 'Figma', 'Canva', 'Microsoft Office', 'WordPress'],
+  },
+  {
+    category: 'Product & Support',
+    icon: <Users className="w-6 h-6" />,
     items: [
-      { name: 'Git/GitHub', level: 70 },
-      { name: 'VS Code', level: 75 },
-      { name: 'Figma', level: 60 },
-      { name: 'Responsive Design', level: 75 },
+      'Requirements documentation',
+      'Responsive design',
+      'Application configuration',
+      'Customer onboarding',
+      'Data migration support',
+      'End-user communication',
     ],
   },
 ];
 
+const technologies = {
+  Development: ['Angular', 'PrimeNG', 'React', 'React Router', 'JavaScript', 'HTML5', 'CSS3', 'Tailwind CSS', 'REST APIs'],
+  Platforms: ['Supabase', 'Stripe Connect', 'Firebase', 'Vercel', 'Git', 'GitHub', 'WordPress', 'Squarespace', 'Figma', 'Canva'],
+  'AI Tools': ['Claude', 'Claude Code', 'OpenAI Codex', 'ChatGPT'],
+  'Previously worked with': ['TypeScript', 'Next.js', 'Redux', 'Node.js', 'Express', 'MongoDB'],
+};
+
 export function Skills() {
   return (
-    <section id="skills" className=" py-20 mt-2 flex flex-col justify-center items-center bg-gray-50 dark:bg-gray-800 px-4">
-      <div className="max-w-7xl mx-auto">
-        <div className="text-center mb-16">
+    <section id="skills" className="py-16 md:py-20 flex flex-col justify-center items-center bg-gray-50 dark:bg-gray-800 px-4 sm:px-6">
+      <div className="w-full max-w-7xl mx-auto">
+        <div className="text-center mb-12 md:mb-16">
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 dark:text-white mb-6">Skills & Expertise</h2>
-          <p className="text-gray-600 dark:text-gray-300 text-lg md:text-xl max-w-3xl mx-auto">
-            I've worked with a variety of technologies in the web development world.
-            Here's an overview of my technical skills and proficiency levels.
+          <p className="text-gray-600 dark:text-gray-300 text-base sm:text-lg md:text-xl max-w-3xl mx-auto">
+            A mix of hands-on testing, front-end development and product work, shaped by building and supporting a real SaaS platform.
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-8">
-          {skills.map((skillGroup) => (
+        <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-6 md:gap-8">
+          {skillGroups.map((group) => (
             <div
-              key={skillGroup.category}
-              className="bg-white dark:bg-gray-900 rounded-xl shadow-md p-6 animate-fade-in"
+              key={group.category}
+              className="bg-white dark:bg-gray-900 rounded-xl shadow-md p-5 sm:p-6 animate-fade-in"
             >
-              <div className="flex items-center mb-6">
-                <div className="p-4 bg-primary-100 dark:bg-primary-900/30 text-primary-600 dark:text-primary-400 rounded-lg mr-5">
-                  {skillGroup.icon}
+              <div className="flex items-center mb-5">
+                <div className="p-3 sm:p-4 bg-primary-100 dark:bg-primary-900/30 text-primary-600 dark:text-primary-400 rounded-lg mr-4">
+                  {group.icon}
                 </div>
-                <h3 className="text-xl md:text-2xl font-bold text-gray-900 dark:text-white">
-                  {skillGroup.category}
-                </h3>
+                <h3 className="text-xl md:text-2xl font-bold text-gray-900 dark:text-white">{group.category}</h3>
               </div>
-
-              <div className="space-y-4">
-                {skillGroup.items.map((skill) => (
-                  <div key={skill.name}>
-                    <div className="flex justify-between mb-1">
-                      <span className="text-gray-700 dark:text-gray-300 font-medium text-base md:text-lg">
-                        {skill.name}
-                      </span>
-                      <span className="text-gray-500 dark:text-gray-400 text-sm">
-                        {skill.level}%
-                      </span>
-                    </div>
-                    <div className="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-3 md:h-4">
-                      <div
-                        className="bg-primary-600 dark:bg-primary-500 h-3 md:h-4 rounded-full transition-all duration-1000"
-                        style={{ width: `${skill.level}%` }}
-                      ></div>
-                    </div>
-                  </div>
+              <ul className="flex flex-wrap gap-2">
+                {group.items.map((item) => (
+                  <li
+                    key={item}
+                    className="px-3 py-1.5 rounded-lg bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 text-sm md:text-base"
+                  >
+                    {item}
+                  </li>
                 ))}
-              </div>
+              </ul>
             </div>
           ))}
         </div>
 
-        <div className="mt-16 text-center">
-          <h3 className="text-xl md:text-2xl lg:text-3xl font-bold text-gray-900 dark:text-white mb-10">
+        <div className="mt-12 md:mt-16 text-center">
+          <h3 className="text-xl md:text-2xl lg:text-3xl font-bold text-gray-900 dark:text-white mb-8 md:mb-10">
             Technologies I've Worked With
           </h3>
 
-          <div className="mb-5 flex flex-wrap justify-center gap-4">
-            {[
-              'React', 'TypeScript', 'Next.js', 'Tailwind CSS', 'Node.js',
-              'Express', 'MongoDB', 'Firebase', 'Git', 'GitHub', 'Figma',
-              'HTML5', 'CSS3', 'JavaScript', 'Redux', 'REST API'
-            ].map((tech) => (
-              <span
-                key={tech}
-                className="px-4 py-2 md:px-6 md:py-3 bg-white dark:bg-gray-900 text-gray-800 dark:text-gray-200 text-base md:text-lg rounded-full shadow-sm border border-gray-200 dark:border-gray-700 hover:border-secondary-300 dark:hover:border-secondary-700 transition-colors"
-              >
-                {tech}
-              </span>
+          <div className="space-y-6 mb-5">
+            {Object.entries(technologies).map(([group, techs]) => (
+              <div key={group}>
+                <p className="text-sm font-semibold uppercase tracking-widest text-secondary-700 dark:text-secondary-400 mb-3">{group}</p>
+                <div className="flex flex-wrap justify-center gap-2 sm:gap-3">
+                  {techs.map((tech) => (
+                    <span
+                      key={tech}
+                      className="px-3 py-1.5 sm:px-4 sm:py-2 bg-white dark:bg-gray-900 text-gray-800 dark:text-gray-200 text-sm sm:text-base rounded-full shadow-sm border border-gray-200 dark:border-gray-700 hover:border-secondary-300 dark:hover:border-secondary-700 transition-colors"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+              </div>
             ))}
           </div>
         </div>
-        
       </div>
-        <div className=" mt-10 bottom-auto animate-bounce ">
-        <a
-          href="#projects"
-          className="w-30 h-50 p-4 flex items-center justify-center  
-      bg-white/80 dark:bg-gray-800/80 rounded-full shadow-lg border-emerald-100 border-2 text-primary-600 dark:text-gray-300 hover:bg-teal-300 hover:text-white dark:hover:text-primary-400 transition-colors"
-          aria-label="Scroll down"
-        >
-          <ArrowDown size={100} strokeWidth={5} />
-        </a>
-      </div>
+      <ScrollDownButton href="#projects" className="mt-6" />
     </section>
   );
 }
-

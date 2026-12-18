@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/jpg" href="/ProfilePic.jpg" />
+    <link rel="icon" type="image/jpg" href="/cj-remedio-profile.jpg" />
     <style>
       /* Make favicon circular */
       /* This CSS will help with other circular images on the page */
@@ -12,32 +12,116 @@
       }
     </style>
     <!-- Favicon won't be affected by CSS directly, so we'll use a proper favicon -->
-    <link rel="apple-touch-icon" href="/ProfilePic.jpg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Christine Joy Remedio - Front-End Developer & Designer crafting beautiful, user-friendly web experiences." />
-    <meta name="keywords" content="front-end developer, web designer, react developer, portfolio" />
+    <link rel="apple-touch-icon" href="/cj-remedio-profile.jpg" />
+    <link rel="canonical" href="https://cjremedio-portfolio2025.vercel.app/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#f0f9ff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#111827" media="(prefers-color-scheme: dark)" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      // Apply the saved (or device) theme before first paint to avoid a light flash in dark mode.
+      (function () {
+        try {
+          var saved = localStorage.getItem('darkMode');
+          var dark = saved === null ? window.matchMedia('(prefers-color-scheme: dark)').matches : saved === 'true';
+          if (dark) document.documentElement.classList.add('dark');
+        } catch (e) {}
+      })();
+    </script>
+    <meta name="description" content="Christine Joy Remedio: ICT graduate and SaaS co-founder in Auckland, NZ, working across product design, software testing and front-end development." />
+    <meta name="keywords" content="software testing, QA, UI/UX, product design, front-end developer, React, Angular, Auckland, New Zealand, portfolio" />
     <meta name="author" content="Christine Joy Remedio" />
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://christinejoyremedio.com/" />
-    <meta property="og:title" content="Christine Joy Remedio | Front-End Developer" />
-    <meta property="og:description" content="Front-End Developer & Designer crafting beautiful, user-friendly web experiences." />
-    <meta property="og:image" content="/ProfilePic.jpg" />
+    <meta property="og:url" content="https://cjremedio-portfolio2025.vercel.app/" />
+    <meta property="og:title" content="Christine Joy Remedio | Product, UI/UX & Software Testing" />
+    <meta property="og:description" content="ICT graduate and SaaS co-founder working across product design, software testing and front-end development." />
+    <meta property="og:image" content="https://cjremedio-portfolio2025.vercel.app/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Christine Joy Remedio, Co-founder and Product and Business Operations Lead" />
+    <meta property="og:site_name" content="CJ Remedio" />
+    <meta property="og:locale" content="en_NZ" />
 
     <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image" />
-    <meta property="twitter:url" content="https://christinejoyremedio.com/" />
-    <meta property="twitter:title" content="Christine Joy Remedio | Front-End Developer" />
-    <meta property="twitter:description" content="Front-End Developer & Designer crafting beautiful, user-friendly web experiences." />
-    <meta property="twitter:image" content="/ProfilePic.jpg" />
+    <meta property="twitter:url" content="https://cjremedio-portfolio2025.vercel.app/" />
+    <meta property="twitter:title" content="Christine Joy Remedio | Product, UI/UX & Software Testing" />
+    <meta property="twitter:description" content="ICT graduate and SaaS co-founder working across product design, software testing and front-end development." />
+    <meta property="twitter:image" content="https://cjremedio-portfolio2025.vercel.app/og-image.jpg" />
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
-    <title>Christine Joy Remedio | Front-End Developer</title>
+    <script type="application/ld+json">
+{
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Christine Joy Remedio",
+      "alternateName": "CJ Remedio",
+      "url": "https://cjremedio-portfolio2025.vercel.app/",
+      "image": "https://cjremedio-portfolio2025.vercel.app/cj-remedio-profile.jpg",
+      "email": "mailto:remediochristinejoy@gmail.com",
+      "jobTitle": "Co-founder & Product and Business Operations Lead",
+      "description": "ICT graduate and SaaS co-founder in Auckland, New Zealand. Leads product, UI/UX, testing and the team behind mymg.app; builds front-end and some backend features by directing AI coding agents. Open to part-time, casual, contract, fixed-term, remote, hybrid and permanent IT opportunities.",
+      "worksFor": {
+        "@type": "Organization",
+        "name": "Talamora Limited (mymg.app)",
+        "url": "https://mymg.app"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Auckland",
+        "addressCountry": "NZ"
+      },
+      "alumniOf": [
+        {
+          "@type": "CollegeOrUniversity",
+          "name": "University of San Carlos"
+        },
+        {
+          "@type": "EducationalOrganization",
+          "name": "New Zealand Tertiary College"
+        }
+      ],
+      "hasCredential": [
+        {
+          "@type": "EducationalOccupationalCredential",
+          "name": "Bachelor of Science in Information and Communications Technology",
+          "dateCreated": "2018"
+        },
+        {
+          "@type": "EducationalOccupationalCredential",
+          "name": "Graduate Diploma in Teaching (Early Childhood Education)",
+          "dateCreated": "2024"
+        }
+      ],
+      "knowsAbout": [
+        "Software testing",
+        "Quality assurance",
+        "UI/UX design",
+        "Product management",
+        "AI-directed development",
+        "Angular",
+        "React",
+        "Tailwind CSS",
+        "Supabase",
+        "Stripe Connect",
+        "Customer onboarding",
+        "Team leadership"
+      ],
+      "sameAs": [
+        "https://linkedin.com/in/christinejoyremedio",
+        "https://github.com/ChristineJoyRemedio",
+        "https://www.instagram.com/the_art_of_cj_remedio/"
+      ]
+    }
+    </script>
+
+    <title>Christine Joy Remedio | Product, UI/UX & Software Testing</title>
   </head>
   <body>
     <div id="root"></div>
